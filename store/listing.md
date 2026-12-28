@@ -13,7 +13,7 @@ For an update, raise `version` in `manifest.json` and run `npm run zip` again.
 - **Name and summary:** taken from `manifest.json`
 - **Category:** Privacy & Security
 - **Language:** English
-- **Store icon:** `../icons/128.png`
+- **Store icon:** `icon-128.png` (not `icon.svg`, the store takes PNG only)
 - **Screenshots:** `screenshot-1.png` to `screenshot-5.png`, in that order
 - **Small promo tile:** `promo.png`
 - **Marquee promo tile:** `marquee.png`
@@ -34,9 +34,15 @@ For an update, raise `version` in `manifest.json` and run `npm run zip` again.
 > • Sort by name or date added, and blur codes until you point at them
 > • Export and import to move to another browser
 >
-> No login, no server, no tracking. Your accounts are saved only in your browser profile. The main screen and Settings link to two sponsors, toolenhancer.com and calcdigit.com.
+> No login, no server, no tracking. Your accounts are saved only in your browser profile.
 >
 > Good to know: saved accounts and export files are not encrypted, so use AuthNest on a computer only you can use. Removing the extension deletes your accounts, so export them first. AuthNest supports time-based codes (TOTP).
+>
+> Sponsors (also linked inside AuthNest):
+> • ToolEnhancer: https://toolenhancer.com
+> • CalcDigit: https://calcdigit.com
+>
+> Developer portfolio: https://shoaibarif.vercel.app/
 
 ## Privacy tab
 
