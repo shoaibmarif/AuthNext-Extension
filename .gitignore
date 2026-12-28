@@ -1,0 +1,4 @@
+# Holds real secret keys
+authtap-import.json
+authnest-*.json
+node_modules/

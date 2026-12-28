@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AuthNest</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <img src="icons/48.png" alt="" width="36" height="36">
+    <div>
+      <h1>AuthNest</h1>
+      <p class="muted">Codes kept only in this browser.</p>
+    </div>
+    <button id="open-settings" class="button icon" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 5.2L10.4 2.1L13.6 2.1L13.8 5.2L15.5 5.9L17.9 3.9L20.1 6.1L18.1 8.5L18.8 10.2L21.9 10.4L21.9 13.6L18.8 13.8L18.1 15.5L20.1 17.9L17.9 20.1L15.5 18.1L13.8 18.8L13.6 21.9L10.4 21.9L10.2 18.8L8.5 18.1L6.1 20.1L3.9 17.9L5.9 15.5L5.2 13.8L2.1 13.6L2.1 10.4L5.2 10.2L5.9 8.5L3.9 6.1L6.1 3.9L8.5 5.9z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  </header>
+
+  <nav>
+    <div id="tabs"></div>
+    <button id="new-category" class="button">+ Category</button>
+  </nav>
+  <button id="remove-category">Remove category</button>
+
+  <div id="tools">
+    <input id="search" type="search" placeholder="Search accounts" aria-label="Search accounts" autocomplete="off" hidden>
+    <button id="home-import" class="button">Import</button>
+    <button id="home-export" class="button">Export</button>
+  </div>
+  <ul id="accounts"></ul>
+  <p id="empty" class="muted"></p>
+  <div id="bulk">
+    <button id="delete-all"></button>
+  </div>
+
+  <section id="add">
+    <h2>Add account</h2>
+    <div id="ways">
+      <button id="scan">
+        <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 12h10"/></svg></span>
+        <span><strong>Scan this page</strong> <span class="muted">Read the QR code on the open page</span></span>
+      </button>
+      <button id="webcam">
+        <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM15 11l7-4v10l-7-4"/></svg></span>
+        <span><strong>Use webcam</strong> <span class="muted">Hold the QR code up to your camera</span></span>
+      </button>
+      <button id="upload">
+        <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM3 16l5-5 10 10M15 8h.01"/></svg></span>
+        <span><strong>Upload images</strong> <span class="muted">Choose one or more QR code images</span></span>
+      </button>
+      <button id="enter-key">
+        <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 12.5 21 3M16 8l3 3M12 16a4 4 0 1 1-8 0 4 4 0 0 1 8 0z"/></svg></span>
+        <span><strong>Enter key</strong> <span class="muted">Type the secret key or paste a link</span></span>
+      </button>
+    </div>
+    <p id="drop" class="muted">Or drop images here, or paste one with Ctrl+V. For a Google Authenticator export, add every QR code it shows.</p>
+    <p class="note muted"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1zM8 11V7a4 4 0 0 1 8 0v4"/></svg> Secrets are kept in this browser profile only and never sent anywhere. Anyone who can use this profile can see the codes.</p>
+  </section>
+
+  <footer class="muted">
+    Sponsored by
+    <a href="https://toolenhancer.com" target="_blank" rel="noopener">toolenhancer.com</a>
+    and
+    <a href="https://calcdigit.com" target="_blank" rel="noopener">calcdigit.com</a>
+  </footer>
+
+  <input id="images" type="file" accept="image/*" multiple hidden>
+  <input id="backup" type="file" accept=".json" hidden>
+  <p id="message" role="status"></p>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form method="dialog">
+      <header>
+        <h1 id="settings-title">Settings</h1>
+        <button class="button icon" title="Close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </header>
+      <div id="setting-tabs">
+        <button type="button" value="appearance" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>Appearance</button>
+        <button type="button" value="codes" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>Codes</button>
+        <button type="button" value="data" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Data</button>
+        <button type="button" value="about" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>About</button>
+      </div>
+      <div id="panels">
+        <section id="appearance">
+          <h2>Look</h2>
+          <fieldset class="row">
+            <legend><strong>Theme</strong><span class="muted">System follows your computer.</span></legend>
+            <span class="segments">
+              <label><input type="radio" name="theme" value="system" checked>System</label>
+              <label><input type="radio" name="theme" value="light">Light</label>
+              <label><input type="radio" name="theme" value="dark">Dark</label>
+            </span>
+          </fieldset>
+          <fieldset class="row">
+            <legend><strong>Accent color</strong><span class="muted">For codes and buttons.</span></legend>
+            <span class="swatches">
+              <label title="Green" data-color="green"><input type="radio" name="color" value="green" aria-label="Green" checked></label>
+              <label title="Blue" data-color="blue"><input type="radio" name="color" value="blue" aria-label="Blue"></label>
+              <label title="Purple" data-color="purple"><input type="radio" name="color" value="purple" aria-label="Purple"></label>
+              <label title="Orange" data-color="orange"><input type="radio" name="color" value="orange" aria-label="Orange"></label>
+            </span>
+          </fieldset>
+          <h2>List</h2>
+          <fieldset class="row">
+            <legend><strong>Spacing</strong><span class="muted">Compact fits more accounts.</span></legend>
+            <span class="segments">
+              <label><input type="radio" name="list" value="comfortable" checked>Comfortable</label>
+              <label><input type="radio" name="list" value="compact">Compact</label>
+            </span>
+          </fieldset>
+          <label class="row">
+            <span><strong>Code size</strong><span class="muted">How large the codes are shown.</span></span>
+            <span class="slider"><input type="range" name="size" min="18" max="36" step="2" value="28"><output></output></span>
+          </label>
+        </section>
+        <section id="codes" hidden>
+          <h2>List</h2>
+          <label class="row">
+            <span><strong>Sort accounts</strong><span class="muted">The order inside every category.</span></span>
+            <select name="sort">
+              <option value="oldest">Oldest first</option>
+              <option value="newest">Newest first</option>
+              <option value="name">Name (A–Z)</option>
+            </select>
+          </label>
+          <label class="row">
+            <span><strong>Show category menu</strong><span class="muted">Lets you change the category on each account.</span></span>
+            <input type="checkbox" role="switch" name="menu" checked>
+          </label>
+          <h2>Codes</h2>
+          <label class="row">
+            <span><strong>Blur codes</strong><span class="muted">Point at an account to see its code.</span></span>
+            <input type="checkbox" role="switch" name="blur">
+          </label>
+          <label class="row">
+            <span><strong>Close after copying</strong><span class="muted">Closes the popup once a code is copied.</span></span>
+            <input type="checkbox" role="switch" name="close">
+          </label>
+        </section>
+        <section id="data" hidden>
+          <h2>Backup</h2>
+          <div class="row">
+            <span><strong>Export accounts</strong><span class="muted">Saves a file with your secret keys, not encrypted.</span></span>
+            <button id="export" type="button" class="button">Export</button>
+          </div>
+          <div class="row">
+            <span><strong>Import accounts</strong><span class="muted">Adds the accounts from an export file.</span></span>
+            <button id="import" type="button" class="button">Import</button>
+          </div>
+        </section>
+        <section id="about" hidden>
+          <h2>AuthNest</h2>
+          <div class="row">
+            <span><strong>Version</strong><span class="muted">No login, no server, no tracking.</span></span>
+            <span id="version"></span>
+          </div>
+          <div class="row">
+            <span><strong>Privacy policy</strong><span class="muted">What is saved, and where.</span></span>
+            <a href="privacy.html" target="_blank" class="button">Open</a>
+          </div>
+          <div class="row">
+            <span><strong>GitHub</strong><span class="muted">Source code, help and updates.</span></span>
+            <a href="https://github.com/shoaibmarif/AuthNext-Extension" target="_blank" rel="noopener" class="button">Open</a>
+          </div>
+          <h2>Sponsors</h2>
+          <div class="row">
+            <strong>ToolEnhancer</strong>
+            <a href="https://toolenhancer.com" target="_blank" rel="noopener" class="button">toolenhancer.com</a>
+          </div>
+          <div class="row">
+            <strong>CalcDigit</strong>
+            <a href="https://calcdigit.com" target="_blank" rel="noopener" class="button">calcdigit.com</a>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <span class="muted">Changes save automatically</span>
+        <button class="button primary">Done</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="ask" aria-labelledby="question" aria-describedby="details">
+    <form method="dialog">
+      <h2 id="question"></h2>
+      <p id="details" class="muted"></p>
+      <input id="answer" autocomplete="off" pattern=".*\S.*" title="Enter a name" required>
+      <div class="buttons">
+        <button id="cancel" type="button" class="button">Cancel</button>
+        <button id="ok" value="ok" class="button primary"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="camera" aria-labelledby="camera-title">
+    <header>
+      <h2 id="camera-title">Scan with webcam</h2>
+      <button id="close-camera" class="button icon" title="Close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+    <video autoplay muted playsinline></video>
+    <p class="muted">Hold the QR code steady and fill most of the picture. It is added as soon as it is read.</p>
+  </dialog>
+
+  <dialog id="manual" aria-labelledby="manual-title">
+    <form>
+      <h2 id="manual-title">Enter key</h2>
+      <label>Secret key or otpauth:// link <input name="key" autocomplete="off" spellcheck="false" required></label>
+      <label>Service <input name="issuer" autocomplete="off" placeholder="For example GitHub" required></label>
+      <label>Account name (optional) <input name="name" autocomplete="off" placeholder="For example you@example.com"></label>
+      <div class="buttons">
+        <button id="cancel-manual" type="button" class="button">Cancel</button>
+        <button class="button primary">Add account</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="account">
+    <li>
+      <span class="name"><strong></strong> <span class="muted"></span></span>
+      <select></select>
+      <button class="code" title="Copy the code"></button>
+      <span class="actions">
+        <span class="ring">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/><circle class="left" cx="18" cy="18" r="16" pathLength="100"/></svg>
+          <span class="seconds"></span>
+        </span>
+        <button class="copy" title="Copy the code"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1"/></svg></button>
+        <button class="rename" title="Rename"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg></button>
+        <button class="delete" title="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6v14h12V6M10 11v5M14 11v5"/></svg></button>
+      </span>
+    </li>
+  </template>
+</body>
+</html>
