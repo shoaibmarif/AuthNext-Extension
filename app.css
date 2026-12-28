@@ -133,10 +133,6 @@ legend { float: left; padding: 0; }
 [role=switch]:checked { background: var(--accent); }
 [role=switch]:checked::before { translate: 18px; }
 
-.policy { display: grid; gap: 10px; padding-block: 32px; font-size: 14px; }
-.policy h2 { margin-top: 12px; }
-.policy ul { display: grid; gap: 6px; padding-left: 20px; }
-
 dialog { max-width: calc(100% - 32px); border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--text); }
 dialog::backdrop { background: rgb(0 0 0 / .55); backdrop-filter: blur(4px); }
 #ask, #manual { width: 360px; padding: 18px; }

@@ -2,10 +2,9 @@
 
 ## Steps
 
-1. Put the privacy policy online: on GitHub, open **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`, and save. After a few minutes, check that this address opens: https://shoaibmarif.github.io/AuthNext-Extension/privacy.html
-2. Sign in to the [developer dashboard](https://chrome.google.com/webstore/devconsole) with your own account (new accounts pay a one-time fee), choose **New item** and upload `authnest.zip`.
-3. Fill in the tabs with the text below and the images from this folder. On the **Account** page, add and verify a contact email.
-4. Submit for review.
+1. Sign in to the [developer dashboard](https://chrome.google.com/webstore/devconsole) with your own account (new accounts pay a one-time fee), choose **New item** and upload `authnest.zip`.
+2. Fill in the tabs with the text below and the images from this folder. On the **Account** page, add and verify a contact email.
+3. Submit for review.
 
 For an update, raise `version` in `manifest.json` and run `npm run zip` again.
 
@@ -46,7 +45,7 @@ For an update, raise `version` in `manifest.json` and run `npm run zip` again.
 - **activeTab:** Takes one picture of the visible page when the user presses Scan, to read the QR code in it on the computer. The picture is not saved or sent.
 - **Remote code:** No. All code is in the package.
 - **Data usage:** Tick *Authentication information*. It never leaves the computer, but the store also counts data that is only saved locally. Then read the statements below it and tick them: AuthNest does not sell, share or reuse data.
-- **Privacy policy URL:** https://shoaibmarif.github.io/AuthNext-Extension/privacy.html
+- **Privacy policy URL:** AuthNest has no policy page. The store asks for a URL when *Authentication information* is ticked, so add one here before submitting.
 
 ## Test instructions tab
 

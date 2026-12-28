@@ -3,6 +3,6 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "zip": "tar -a -cf store/authnest.zip manifest.json app.html app.css app.js otp.js theme.js privacy.html icons vendor"
+    "zip": "tar -a -cf store/authnest.zip manifest.json app.html app.css app.js otp.js theme.js icons vendor"
   }
 }

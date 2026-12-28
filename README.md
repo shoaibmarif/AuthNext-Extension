@@ -26,7 +26,7 @@ One-time codes from QR codes or secret keys. For Chrome, Edge and other Chromium
 - **Move to another browser:** **Export** here, **Import** there, from the top of the main screen or **Settings > Data**. The export file is not encrypted.
 - **Settings:** press the button at the top right for the theme, color, spacing and code size, the sort order, the category menu, blurred codes and closing after a copy.
 
-Accounts are saved only in this browser profile, without encryption. Removing the extension deletes them. See the [privacy policy](privacy.html).
+Accounts are saved only in this browser profile, without encryption. Removing the extension deletes them.
 
 ## Sponsors
 
