@@ -328,7 +328,7 @@ on($('#scan'), 'click', async () => {
 });
 on($('#webcam'), 'click', async () => {
   // A popup cannot show the browser's camera question, so the first scan happens in a tab.
-  if (isPopup && (await navigator.permissions.query({ name: 'camera' })).state !== 'granted') return chrome.tabs.create({ url: 'app.html?camera' });
+  if (isPopup && (await navigator.permissions.query({ name: 'camera' })).state !== 'granted') return openPage('camera');
   return scanWebcam();
 });
 on($('#close-camera'), 'click', () => $('#camera').close());
@@ -357,7 +357,10 @@ on(manual, 'submit', async (event) => {
   $('#manual').close();
   say(added);
 });
-on($('#upload'), 'click', () => $('#images').click());
+// Firefox closes the popup when a file window opens, so there the file is chosen in a tab.
+const isFirefoxPopup = isPopup && chrome.runtime.getURL('').startsWith('moz-');
+const openPage = (action) => chrome.tabs.create({ url: `app.html?${action}` });
+on($('#upload'), 'click', () => isFirefoxPopup ? openPage('upload') : $('#images').click());
 on($('#images'), 'change', async ({ target }) => {
   await addImages([...target.files]);
   target.value = '';
@@ -379,7 +382,7 @@ on($('#export'), 'click', async () => {
   link.download = 'authnest-export.json';
   link.click();
 });
-on($('#import'), 'click', () => $('#backup').click());
+on($('#import'), 'click', () => isFirefoxPopup ? openPage('import') : $('#backup').click());
 on($('#home-export'), 'click', () => $('#export').click());
 on($('#home-import'), 'click', () => $('#import').click());
 on($('#backup'), 'change', async ({ target }) => {
@@ -398,3 +401,6 @@ on($('#backup'), 'change', async ({ target }) => {
 await render();
 setInterval(tick, 1000);
 if (location.search === '?camera') $('#webcam').click();
+// A page may open a file window only after a click, so the new tab asks for one.
+if (location.search === '?upload' && await ask('Upload images', 'Choose the images of your QR codes.', 'Choose images')) $('#images').click();
+if (location.search === '?import' && await ask('Import accounts', 'Choose the file you exported from AuthNest.', 'Choose file')) $('#backup').click();

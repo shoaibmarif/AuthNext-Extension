@@ -1,6 +1,6 @@
 # AuthNest
 
-One-time codes from QR codes or secret keys. For Chrome, Edge and other Chromium browsers. No login, no server, no tracking.
+One-time codes from QR codes or secret keys. For Firefox, Chrome, Edge and other Chromium browsers. No login, no server, no tracking.
 
 ![AuthNest showing accounts and their codes](store/screenshot-1.png)
 
@@ -16,9 +16,11 @@ One-time codes from QR codes or secret keys. For Chrome, Edge and other Chromium
 2. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
 3. Choose **Load unpacked** and select the folder that contains `manifest.json`.
 
+In Firefox (140 or newer), open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and select `manifest.json`. Firefox removes it when it closes.
+
 ## Use
 
-- **Add:** scan the QR code on the current page or with the webcam, upload or drop images, paste a screenshot (Ctrl+V), or enter the secret key or `otpauth://` link. The first webcam scan opens in a tab, because a popup cannot show the camera permission question. Google Authenticator export codes work too.
+- **Add:** scan the QR code on the current page or with the webcam, upload or drop images, paste a screenshot (Ctrl+V), or enter the secret key or `otpauth://` link. The first webcam scan opens in a tab, because a popup cannot show the camera permission question. Google Authenticator export codes work too. In Firefox, uploading images and importing also open in a tab, because Firefox closes a popup when a file window opens.
 - **Use a code:** click the code or the copy button to copy it.
 - **Rename:** the pencil button changes the name of an account. Its codes stay the same.
 - **Search:** type part of a name above the list. It searches the open category, or everything under **All**.
@@ -39,7 +41,7 @@ Accounts are saved only in this browser profile, without encryption. Removing th
 
 ## Publish
 
-`npm run zip` builds `store/authnest.zip`. The steps for the Chrome Web Store, with the text and answers to paste, are in [store/listing.md](store/listing.md), next to the images.
+`npm run zip` builds `store/authnest.zip`. It is the same file for every browser. The steps, with the text and answers to paste, are in [store/listing.md](store/listing.md) for the Chrome Web Store and [store/listing-firefox.md](store/listing-firefox.md) for Firefox Add-ons, next to the images.
 
 ## Author
 

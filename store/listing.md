@@ -23,35 +23,89 @@ For an update, raise `version` in `manifest.json` and run `npm run zip` again.
 
 **Description:**
 
-> AuthNest shows your two-factor (2FA) codes right in the browser. Scan the QR code a website gives you, and the code is there whenever you sign in.
->
-> • Scan the QR code on the page or with your webcam, upload, drop or paste an image, or type the key
-> • Move accounts over from a Google Authenticator export
-> • Click a code to copy it
-> • Search your accounts and rename them
-> • Sort accounts into categories
-> • Light and dark mode, four colors, adjustable code size and a compact list
-> • Sort by name or date added, and blur codes until you point at them
-> • Export and import to move to another browser
->
-> No login, no server, no tracking. Your accounts are saved only in your browser profile.
->
-> Good to know: saved accounts and export files are not encrypted, so use AuthNest on a computer only you can use. Removing the extension deletes your accounts, so export them first. AuthNest supports time-based codes (TOTP).
->
-> Sponsors (also linked inside AuthNest):
-> • ToolEnhancer: https://toolenhancer.com
-> • CalcDigit: https://calcdigit.com
->
-> Developer portfolio: https://shoaibarif.vercel.app/
+```text
+AuthNest is a free 2FA authenticator for your browser. It creates the 6-digit codes that websites ask for when you sign in, so you don't have to reach for your phone.
+
+It works with websites that let you use an authenticator app for two-factor authentication (also called two-step verification).
+
+HOW IT WORKS
+1. On the website, turn on two-factor authentication and choose the option to use an app.
+2. Open AuthNest and scan the QR code the website shows you.
+3. Next time you sign in, open AuthNest, click the code to copy it and paste it into the website.
+
+EASY WAYS TO ADD AN ACCOUNT
+• Scan the QR code on the open page
+• Hold the QR code up to your webcam
+• Upload, drop or paste a picture of it
+• Type the secret key yourself
+• Move over from a Google Authenticator export
+
+KEEP EVERYTHING ORGANIZED
+• Search and rename your accounts
+• Group them into categories, such as Work and Personal
+• Sort by name or date added
+
+MAKE IT YOURS
+• Light and dark mode
+• Four accent colors
+• Larger or smaller text for the codes, and a compact list
+• Blur the codes until you point at them
+
+PRIVATE BY DESIGN
+• No login or sign-up
+• No tracking
+• No server: your accounts are saved only in your browser, on your computer
+
+BACKUP AND TRANSFER
+Save everything to a file, then import it in another browser. There is no automatic sync.
+
+PLEASE KNOW BEFORE YOU START
+• Saved accounts and export files are not encrypted. Use AuthNest only on a computer you trust, and keep export files safe.
+• Removing the extension deletes your accounts, so export them first.
+• AuthNest supports time-based one-time passwords (TOTP), the type most authenticator apps use. It does not support counter-based ones (HOTP).
+
+HELP
+Questions or problems: https://github.com/shoaibmarif/AuthNext-Extension/issues
+
+SPONSORS
+• ToolEnhancer: https://toolenhancer.com
+• CalcDigit: https://calcdigit.com
+
+DEVELOPER
+Portfolio: https://shoaibarif.vercel.app/
+```
 
 ## Privacy tab
 
-- **Single purpose:** Shows time-based two-factor codes for accounts the user adds from QR codes or secret keys.
-- **storage:** Saves the user's accounts and categories in the browser.
-- **activeTab:** Takes one picture of the visible page when the user presses Scan, to read the QR code in it on the computer. The picture is not saved or sent.
-- **Remote code:** No. All code is in the package.
-- **Data usage:** Tick *Authentication information*. It never leaves the computer, but the store also counts data that is only saved locally. Then read the statements below it and tick them: AuthNest does not sell, share or reuse data.
-- **Privacy policy URL:** AuthNest has no policy page. The store asks for a URL when *Authentication information* is ticked, so add one here before submitting.
+**Single purpose**
+
+```text
+AuthNest is a two-factor authentication (2FA) code generator. It shows the time-based 6 to 8 digit codes for accounts the user adds by scanning a QR code or typing a secret key, so the user can copy a code and sign in. Every feature (scanning, categories, search, import and export) supports adding, organizing or showing those codes.
+```
+
+**storage justification**
+
+```text
+Used to save the accounts the user adds (service name, account name, secret key and code settings) and the user's categories, so they are still there when the browser is opened again. The data is kept in chrome.storage.local on the user's computer. It is not synced and is not sent to any server.
+```
+
+**activeTab justification**
+
+```text
+Used only when the user opens AuthNest and chooses to scan the current page for a 2FA QR code. AuthNest then takes one picture of the visible part of that tab and reads the QR code from it on the user's computer. The picture is not saved or sent anywhere. AuthNest does not read pages in the background, and activeTab avoids asking for access to all websites.
+```
+
+**Remote code** (if asked): No, I am not using remote code.
+
+**Data usage:** the store counts data that is only handled on the user's computer. Tick:
+
+- *Personally identifiable information*: account names can be email addresses.
+- *Authentication information*: 2FA secret keys.
+- *Website content*: the one picture taken when scanning a page.
+
+Leave the other six empty. Tick all three statements below them.
+
+**Privacy policy URL:** required, and AuthNest has no policy page. Add one before submitting.
 
 ## Test instructions tab
 
